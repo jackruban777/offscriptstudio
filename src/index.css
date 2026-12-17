@@ -1,0 +1,25 @@
+@import '@fontsource-variable/bricolage-grotesque/wdth.css';
+@import '@fontsource-variable/instrument-sans/index.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { @apply bg-paper font-sans text-charcoal antialiased; font-size: 1rem; line-height: 1.6; }
+  ::selection { background: #FF6538; color: #1A1A1A; }
+  :focus-visible { outline: 2px solid #242424; outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: #F7F5EF; }
+  section[id], div[id^='pkg-'] { scroll-margin-top: 88px; }
+  h1, h2, h3 { font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif; }
+  .tnum { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  .display { @apply font-display uppercase; font-weight: 600; font-stretch: 85%; letter-spacing: -0.02em; line-height: 0.95; }
+  .eyebrow { @apply text-sm font-medium text-muted; letter-spacing: 0.01em; }
+  .on-dark .eyebrow { @apply text-muted-dark; }
+  .wrap { @apply mx-auto w-full max-w-page px-5 sm:px-8 lg:px-12; }
+  .pkg-target:target { outline: 2px solid #FF6538; outline-offset: -2px; }
+}
